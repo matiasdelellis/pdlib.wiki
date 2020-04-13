@@ -1,19 +1,27 @@
-## Requirements
+# Installation
+
+## Distribution Packages
+
+Ideally, you will want to use precompiled packages and we prepared PDLib PHP extension for some systems. See the [Packages](https://github.com/matiasdelellis/pdlib/wiki/Packages) documentation. If you are not lucky you should compile it as described below.
+
+## Build
+
+### Requirements
 - Dlib 19.13+
 - PHP 7.0+
 - C++11
 - libx11-dev (on Ubuntu: `sudo apt-get install libx11-dev`)
 
-## Recommended
+### Recommended
 - BLAS library  
 If no BLAS library found - dlib's built in BLAS will be used.
 However, if you install an optimized BLAS such as OpenBLAS or the Intel MKL your code
 will run faster.  On Ubuntu you can install OpenBLAS by executing:
 `sudo apt-get install libopenblas-dev liblapack-dev`
 
-## Dependencies
+### Dependencies
 
-### Dlib
+#### Dlib
 
 Install Dlib as shared library
 
@@ -27,7 +35,7 @@ make
 sudo make install
 ```
 
-## Installation
+### Build and install
 
 ```bash
 git clone https://github.com/goodspb/pdlib.git
@@ -38,7 +46,7 @@ make
 sudo make install
 ```
 
-### Configure PHP installation
+### Configure PHP to use it
 
 ```bash
 vim youpath/php.ini
@@ -51,7 +59,7 @@ Append the content below into `php.ini`
 extension="pdlib.so"
 ```
 
-## Tests
+### Tests
 
 For tests, you will need to have bz2 extension installed. On Ubuntu, it boils to:
 ```bash
