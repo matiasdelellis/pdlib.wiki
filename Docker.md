@@ -1,12 +1,18 @@
 # Docker
 
-We are aware that many users use docker for their Nextcloud instances. In IMHO the easiest way to install this library to a docker instance [multi-stage builds](https://docs.docker.com/develop/develop-images/multistage-build/) to compile the library in one stage, and only copy the necessary files to the final image.
+We are aware that many users use Docker for their Nextcloud instances. 
+Below are some examples and then some steps to help you quickly get started with Facerecognition using Docker. 
+There are two variants: Debian using Apache and Alpine using PHP FPM. 
+These are based on the two options available in https://github.com/nextcloud/docker
 
 ## Examples
 
 ### Extend nextcloud:apache
 
-You must create a `Dockerfile` file with the following content. Use it as a guide to adapt it to your needs.
+In this example we show how to install Dlib and PDlib from source to build a Nextcloud image with Debian and Apache.
+This `Dockerfile` uses [multistage builds](https://docs.docker.com/develop/develop-images/multistage-build/) to first build the binaries of Dlib and then automatically copy the binaries to the final image.
+Use it as a guide to adapt it to your needs.
+
 ```
 #
 # Use a temporary image to compile and test the libraries
@@ -72,7 +78,7 @@ COPY --from=builder /usr/local/lib/libdlib.so* /usr/local/lib
 
 # If is necesary take the php extention folder uncommenting the next line
 # RUN php -i | grep extension_dir
-COPY --from=builder /usr/local/lib/php/extensions/no-debug-non-zts-20180731/pdlib.so /usr/local/lib/php/extensions/no-debug-non-zts-20180731
+COPY --from=builder /usr/local/lib/php/extensions/no-debug-non-zts-20180731/pdlib.so /usr/local/lib/php/extensions/no-debug-non-zts-20180731/
 
 # Enable PDlib on final image
 
@@ -104,8 +110,7 @@ RUN wget -c -q -O facerecognition https://github.com/matiasdelellis/facerecognit
 ```
 
 ### Extend nextcloud:18-fpm-alpine
-
-In this example, we show how to install dlib from a repository, and PDlib using [docker-php-ext-install](https://github.com/docker-library/php/) to build a new Alpine image
+In this example we show how to install Dlib from a repository and PDlib using [docker-php-ext-install](https://github.com/docker-library/php/) to build a Nextcloud image with Alpine and PHP FPM (for use with Nginx).
 
 ```
 FROM nextcloud:18-fpm-alpine
